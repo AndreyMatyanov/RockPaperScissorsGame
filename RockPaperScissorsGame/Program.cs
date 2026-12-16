@@ -14,6 +14,7 @@ builder.Services.AddSession(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<IGameRoundStore, GameRoundStore>();
 builder.Services.AddScoped<IGameService, GameService>();
+builder.Services.AddSingleton<ISettingsStore, SettingsStore>();
 
 var app = builder.Build();
 app.UseSession();

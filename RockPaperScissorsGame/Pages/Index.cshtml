@@ -5,6 +5,19 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Выберите свой ход</h1>
+    @if (Model.Choiced is null){
+        <form method="post" asp-page-handler="Choose">
+            @foreach (var (value, index) in Model.Settings.Choices.Select((value, index) => (value, index)))
+                {
+                <button type="submit" name="Choice" value="@index">@value</button>
+                }
+        </form>
+        <p>Hmac: @Model.Hmac</p>
+    } else
+    {
+        <p>Вы выбрали: @Model.Choiced, у компьютера @Model.GameRound.ChoiceOfComputerName</p>
+        <p>Результат: @Model.Result</p>
+    }
+
 </div>

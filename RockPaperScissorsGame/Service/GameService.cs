@@ -7,34 +7,37 @@ namespace RockPaperScissorsGame.Service
     public class GameService: IGameService
     {
         private readonly IGameRoundStore _gameRoundStore;
+        private readonly ISettingsStore _settingsStore;
 
-        public GameService(IGameRoundStore gameRoundStore)
+        public GameService(IGameRoundStore gameRoundStore, ISettingsStore settingsStore)
         {
             _gameRoundStore = gameRoundStore;
+            _settingsStore = settingsStore;
         }
 
-        public Task<byte[]> StartPlay()
+        public GameRound StartPlay()
         {
             byte[] key = RandomNumberGenerator.GetBytes(32);
-            int choiceComputer = RandomNumberGenerator.GetInt32(0, _gameRoundStore.Get().CountOfChoicesOnStart);
+            int choiceComputer = RandomNumberGenerator.GetInt32(0, _settingsStore.Get().Choices.Count);
             byte[] data = Encoding.UTF8.GetBytes(choiceComputer.ToString());
             byte[] hmac = GenerateComputerStepHash(key, data);
-            _gameRoundStore.Save(new GameRound
+            Console.WriteLine($"Выбор компьютера: {choiceComputer}");
+            return new GameRound
             {
                 ChoiceOfComputer = choiceComputer,
                 ChoiceOfComputerName = choiceComputer.ToString(),
-                Key = Convert.ToBase64String(key),
-                Hmac = Convert.ToBase64String(hmac),
-                CountOfChoicesOnStart = _gameRoundStore.Get().CountOfChoicesOnStart
-            });
-
-            return Task.FromResult(hmac);
+                Key = Convert.ToHexString(key),
+                Hmac = Convert.ToHexString(hmac),
+                CountOfChoicesOnStart = _settingsStore.Get().Choices.Count
+            };
         }
 
-        public Task<GameResult> GetPlayResult(int choiceOfPlayer, int choiceComputer)
+        public GameResult GetPlayResult(int choiceOfPlayer)
         {
+            GameRound gameRound = _gameRoundStore.Get();
+            Console.WriteLine($"Перепроверка что выбрал комп: {_gameRoundStore.Get()}");
             var stepsBetweenChoices = (_gameRoundStore.Get().CountOfChoicesOnStart - 1) / 2;
-            var steps = (choiceComputer - choiceOfPlayer) % _gameRoundStore.Get().CountOfChoicesOnStart;
+            var steps = (_gameRoundStore.Get().ChoiceOfComputer - choiceOfPlayer) % _gameRoundStore.Get().CountOfChoicesOnStart;
             if (steps < 0)
             {
                 steps = _gameRoundStore.Get().CountOfChoicesOnStart + steps;
@@ -42,23 +45,17 @@ namespace RockPaperScissorsGame.Service
 
             if (steps == 0)
             {
-                return Task.FromResult(GameResult.Tie);
+                return GameResult.Tie;
             }
             else if (steps <= stepsBetweenChoices)
             {
-                return Task.FromResult(GameResult.Win);
+                return GameResult.Win;
             }
             else
             {
-                return Task.FromResult(GameResult.Lose);
+                return GameResult.Lose;
             }
         }
-
-        //public static GameResult Play(int choiceOfPlayer, int choiceComputer, int lengthOfChoices)
-        //{
-        //    var result = GetPlayResult(choiceOfPlayer, choiceComputer, lengthOfChoices);
-        //    return result;
-        //}
 
         public static byte[] GenerateComputerStepHash(byte[] key, byte[] data)
         {

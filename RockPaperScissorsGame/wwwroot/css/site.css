@@ -18,7 +18,8 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background: #f0ead6;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -28,4 +29,83 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+.choice-row.dragging {
+    opacity: 0.9
+}
+.dragging {cursor: grab; padding: 0 8px}
+
+
+.box-choice {
+    height: 100%;
+    width: 100%;
+    background: #e9e0c2;
+    aspect-ratio: 1/1;
+    border: 3px solid black;
+    border-radius: 10px;
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+.box-choices {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: center;
+    margin: 20px;
+}
+
+.box-title {
+    background: rgba(0,0,0,.0.1);
+    height: 25%;
+    align-content: center;
+    font-size: 36px;
+    border-bottom: 3px solid #000;
+}
+
+.box-data{
+    align-content: center;
+    font-size: 50px;
+    height: 75%;
+}
+
+.choice-buttons {
+    display: flex;
+    flex-wrap:wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.result-name {
+    margin: 0;
+}
+
+.info-area{
+    width: 100%;
+    position:fixed;
+    left: 0;
+    bottom: 0;
+    box-shadow: 0 .25rem .75rem rgba(0,0,0,.05);
+    background: #e1d9be;
+}
+
+.info-area > p{
+    margin: 0;
+}
+
+.result {
+    font-size: 24px;
+}
+
+.header {
+    background: #e1d9be;
+}
+
+
+.choice-count {
+    margin: 3px 0 3px 0;
+}
+
+.choice-line {
+    max-width: 600px;
 }

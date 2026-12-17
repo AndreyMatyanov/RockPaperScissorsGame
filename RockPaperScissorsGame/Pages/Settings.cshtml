@@ -1,5 +1,38 @@
 ﻿@page
 @model RockPaperScissorsGame.Pages.SettingsModel
-@{
-<p></p>
+
+<h1>Settings</h1>
+
+<div class="choice-count">
+    <div class="input-group" id="count-of-choices-div" style="max-width: 200px">
+        <button class="btn btn-outline-secondary" type="button" id="remove-choice-button">&lt;</button>
+        <span class="form-control text-center" id="count-of-choices">@Model.Settings.Choices.Count</span>
+        <button class="btn btn-outline-secondary" type="button" id="add-choice-button">&gt;</button>
+    </div>
+</div>
+
+
+<form method="post">
+    <div id="choice-list">
+            @foreach (var (value, index) in Model.Settings.Choices.Select((value, index) => (value, index)))
+            {
+            <div class="input-group mb-3 choice-row choice-line" draggable="true">
+                    <span class="drag-handle">☰</span>
+                    <input type="text" class="form-control" name="Settings.Choices" value="@value" />
+                </div>
+            }
+    </div>
+    <template id="choice-template">
+        <div class="input-group mb-3 choice-row" draggable="true" style="max-width: 400px">
+            <span class="drag-handle">☰</span>
+            <input type="text" class="form-control" name="Settings.Choices" />
+        </div>
+    </template>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>
+
+<div asp-validation-summary="All" class="text-black"></div>
+
+@section Scripts {
+    <script src="~/js/settings.js" asp-append-version="true"></script>
 }

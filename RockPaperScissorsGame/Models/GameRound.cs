@@ -2,10 +2,10 @@
 {
     public record GameRound
     {
+        public int? ChoiceOfPlayer { get; set; }
         public required int ChoiceOfComputer { get; set; }
-        public required string ChoiceOfComputerName { get; set; }
-        public required string Key { get; set; }
+        public required string HexKey { get; set; }
         public required string Hmac { get; set; }
-        public required int CountOfChoicesOnStart { get; set; } = 3;
+        public GameResult Result { get; set; }
     }
 }

@@ -1,4 +1,5 @@
 using RockPaperScissorsGame.Service;
+using RockPaperScissorsGame.Stores;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,12 +13,12 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddSingleton<IGameRoundStore, GameRoundStore>();
 builder.Services.AddScoped<IGameService, GameService>();
+builder.Services.AddScoped<ISettingsService, SettingsService>();
+builder.Services.AddSingleton<IHmacService, HmacService>();
+builder.Services.AddSingleton<IGameRoundStore, GameRoundStore>();
 builder.Services.AddSingleton<ISettingsStore, SettingsStore>();
-
 var app = builder.Build();
-app.UseSession();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -30,6 +31,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthorization();
 

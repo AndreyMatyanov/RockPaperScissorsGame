@@ -1,19 +1,19 @@
 ﻿using RockPaperScissorsGame.Models;
 using System.Text.Json;
 
-namespace RockPaperScissorsGame.Service
+namespace RockPaperScissorsGame.Stores
 {
     public class GameRoundStore : IGameRoundStore
     {
         private const string SessionKey = "GameRound";
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IHttpContextAccessor httpContextAccessor;
         public GameRoundStore(IHttpContextAccessor httpContextAccessor)
         {
-            _httpContextAccessor = httpContextAccessor;
+            this.httpContextAccessor = httpContextAccessor;
         }
 
         private ISession Session =>
-            _httpContextAccessor.HttpContext?.Session ?? throw new InvalidOperationException("Session is not available");
+            httpContextAccessor.HttpContext?.Session ?? throw new InvalidOperationException("Session is not available");
 
         public GameRound? Get()
         {

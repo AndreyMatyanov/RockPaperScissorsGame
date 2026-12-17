@@ -1,20 +1,22 @@
 ﻿using RockPaperScissorsGame.Models;
 using System.Text.Json;
 
-namespace RockPaperScissorsGame.Service
+namespace RockPaperScissorsGame.Stores
 {
     public class SettingsStore: ISettingsStore
     {
         private const string SessionKey = "Settings";
-        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IHttpContextAccessor httpContextAccessor;
+        private readonly IGameRoundStore gameRoundStore;
 
-        public SettingsStore(IHttpContextAccessor httpContextAccessor)
+        public SettingsStore(IHttpContextAccessor httpContextAccessor, IGameRoundStore gameRoundStore)
         {
-            _httpContextAccessor = httpContextAccessor;
+            this.httpContextAccessor = httpContextAccessor;
+            this.gameRoundStore = gameRoundStore;
         }
 
         private ISession Session =>
-            _httpContextAccessor.HttpContext?.Session ?? throw new InvalidOperationException("Session is not available");
+            this.httpContextAccessor.HttpContext?.Session ?? throw new InvalidOperationException("Session is not available");
 
         public Settings Get()
         {
@@ -29,6 +31,7 @@ namespace RockPaperScissorsGame.Service
         {
             string json = JsonSerializer.Serialize(settings);
             Session.SetString(SessionKey, json);
+            gameRoundStore.Remove();
         }
     }
 }

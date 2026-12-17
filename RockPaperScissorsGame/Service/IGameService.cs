@@ -4,7 +4,7 @@ namespace RockPaperScissorsGame.Service
 {
     public interface IGameService
     {
-        GameRound StartPlay();
-        GameResult GetPlayResult(int choiceOfPlayer);
+        string StartPlay();
+        GameRound? GetPlayResult(int choiceOfPlayer);
     }
 }

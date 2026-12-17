@@ -7,45 +7,55 @@ namespace RockPaperScissorsGame.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly IGameService _gameService;
-        private readonly IGameRoundStore _gameRoundStore;
-        private readonly ISettingsStore _settingsStore;
+        private readonly IGameService gameService;
+        private readonly ISettingsService settingsService;
 
-        public string Hmac { get; private set; } = "";
-        public int? Choiced { get; set; }
+        public string? PlayerChoiceName { get; set; }
         public GameRound? GameRound { get; set; } = null;
-        public GameResult? Result { get; set; }
+        public string? Hmac { get; set; } = "";
+        public Settings Settings { get; set; } = new();
 
-        public Settings Settings { get; set; }
-
-        public IndexModel(IGameService gameService, IGameRoundStore gameRoundStore, ISettingsStore settingsStore)
+        public IndexModel(IGameService gameService, ISettingsService settingsService)
         {
-            _gameService = gameService;
-            _gameRoundStore = gameRoundStore;
-            _settingsStore = settingsStore;
+            this.gameService = gameService;
+            this.settingsService = settingsService;
         }
 
         public void OnGet()
         {
-            Settings = _settingsStore.Get();
+            Settings = settingsService.GetSettings();
             StartGame();
         }   
 
-        public void OnPostChoose(int choice)
+        public IActionResult OnPostChoose(int choice)
         {
-            Choiced = choice;
-            Result = _gameService.GetPlayResult(choice);
-            Console.WriteLine(Result);
-            GameRound = _gameRoundStore.Get();
+            Settings = settingsService.GetSettings();
+            GameRound = gameService.GetPlayResult(choice);
+
+            if (GameRound is null)
+            {
+                return RedirectToPage();
+            }
+
+            if (choice > Settings.Choices.Count - 1 || choice < 0)
+            {
+                return RedirectToPage();
+            }
+
+            PlayerChoiceName = Settings.Choices[choice];
+
+            return Page();
+        }
+
+        public IActionResult OnPostStartNewGame()
+        {
+            return RedirectToPage();
         }
 
         public void StartGame()
         {
-            var gameRound = _gameService.StartPlay();
-            _gameRoundStore.Save(gameRound);
-            Hmac = gameRound.Hmac;
-            GameRound = gameRound;
-            Console.WriteLine("Game started. HMAC: " + gameRound.Hmac);
+            var hex_hmac = gameService.StartPlay();
+            Hmac = hex_hmac;
         }
     }
 }

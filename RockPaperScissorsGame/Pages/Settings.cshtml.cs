@@ -7,17 +7,37 @@ namespace RockPaperScissorsGame.Pages
 {
     public class SettingsModel : PageModel
     {
-        private readonly ISettingsStore _settingsStore;
-        public Settings Settings { get; set; }
+        private readonly ISettingsService settingsService;
 
-        public SettingsModel(ISettingsStore settingsStore)
+        [BindProperty]
+        public Settings Settings { get; set; } = new();
+
+        public SettingsModel(ISettingsService settingsService)
         {
-            _settingsStore = settingsStore;
+            this.settingsService = settingsService;
         }
 
         public void OnGet()
         {
-            Settings = _settingsStore.Get();
+            Settings = settingsService.GetSettings();
+        }
+
+        public IActionResult OnPost()
+        {
+            var choices = Settings.Choices;
+
+            foreach(var errors in settingsService.Validate(Settings.Choices))
+            {
+                ModelState.AddModelError(string.Empty, errors);
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            settingsService.Save(Settings);
+            return RedirectToPage("/Index");
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using RockPaperScissorsGame.Models;
 
-namespace RockPaperScissorsGame.Service
+namespace RockPaperScissorsGame.Stores
 {
     public interface ISettingsStore
     {

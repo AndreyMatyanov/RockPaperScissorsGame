@@ -11,7 +11,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3 header">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">RockPaperScissorsGame</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -21,10 +21,10 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Game</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Settings">Settings</a>
                         </li>
                     </ul>
                 </div>
@@ -36,13 +36,39 @@
             @RenderBody()
         </main>
     </div>
+    <button type="button"
+            class="btn btn-outline-dark rounded-circle shadow chat-toggle position-fixed bottom-0 end-0 m-4"
+            data-bs-toggle="modal" data-bs-target="#helpChat">
+        ?
+    </button>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - RockPaperScissorsGame - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    <div class="modal fade" id="helpChat" tabindex="-1" aria-labelledby="helpChatTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="helpChatTitle">Helper</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body chat-messages" id="chat-messages">
+                    <div class="chat-message chat-bot">
+                        <div class="chat-author">Helper</div>
+                        <div class="chat-bubble">Ask me something about this game.</div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <form id="chat-form" class="w-100" method="post" data-endpoint="/?handler=Ask">
+                        <div class="input-group">
+                            <input type="text" id="chat-input" class="form-control"
+                                   maxlength="200" placeholder="Your question..." autocomplete="off" required />
+                            <button type="submit" id="chat-send" class="btn btn-outline-dark">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-    </footer>
-
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,10 +1,90 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Game page";
 }
+<div class="game-container text-center">
+    <div class="game-area">
+        @if (Model.GameRound is null)
+        {
+            <h1 class="display-4">Make a choice</h1>
+            <div class="box-choices">
+                <div class="box-choice">
+                    <div class="box-title">
+                    Player
+                    </div>
+                    <div class="box-data" id="player-box">
+                        <p class="result-name">?</p>
+                    </div>
+                </div>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+                <div class="box-choice" id="computer-box">
+                    <div class="box-title">
+                    <p>Computer</p>
+                    </div>
+                    <div class="box-data" id="computer-box box-shadow">
+                        <p class="result-name">?</p>
+                    </div>
+                </div>
+            </div>
+                <form method="post" asp-page-handler="Choose">
+                <div class="choice-buttons" id="choice-buttons">
+                        @foreach (var (value, index) in Model.Settings.Choices.Select((value, index) => (value, index)))
+                        {
+                            <button class="btn btn-lg btn-outline-dark" type="submit" name="Choice" value="@index">@value</button>
+                        }
+                        </div>
+                </form>
+        }
+        else
+        {
+            <h1 class="display-4">Result</h1>
+                <div class="box-choices">
+                    <div class="box-choice">
+                        <div class="box-title">
+                            Player
+                        </div>
+                    <div class="box-data box-shadow" id="player-box">
+                        <p class="result-name">@Model.PlayerChoiceName</p>
+                        </div>
+                    </div>
+
+                    <div class="box-choice" id="computer-box">
+                        <div class="box-title">
+                            <p>Computer</p>
+                        </div>
+                    <div class="box-data box-shadow" id="computer-box">
+                        <p class="result-name">@Model.Settings.Choices[Model.GameRound.ChoiceOfComputer]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result">
+                    <p>@Model.GameRound.Result</p>
+                </div>
+                <form method="post">
+                    <button class="btn btn-lg btn-outline-dark" asp-page-handler="StartNewGame">Start new game</button>
+                </form>
+        }
+    </div>
+    <div class="info-area border box-shadow">
+        @if (Model.GameRound is null)
+        {
+            <p>Hmac: @Model.Hmac</p>
+            <div class="advice-area">
+                <p>HMAC is an excellent opportunity to verify the computer's fairness. After a move is made, we will provide you with a key that you can use to check the computer for fairness.</p>
+            </div>
+        }
+        else
+        {
+            <p>HMAC: @Model.GameRound.Hmac</p>
+            <p>Key: @Model.GameRound.HexKey</p>
+            <div class="advice-area">
+                <p>You have been provided with a key that you can use with any online converter to verify the HMAC. </p>
+            </div>
+        }
+    </div>
 </div>
+@section Scripts {
+    <script src="~/js/game.js" asp-append-version="true"></script>
+}

@@ -29,11 +29,11 @@
         const question = input.value.trim();
         if (!question) return;
 
-        addMessage("Вы", question, "user");
+        addMessage("You", question, "user");
         input.value = "";
         sendButton.disabled = true;
 
-        const pending = addMessage("Помощник", "Думаю…", "bot");
+        const pending = addMessage("Helper", "Thinking…", "bot");
         pending.classList.add("chat-pending");
 
         try {
@@ -51,7 +51,7 @@
             const data = await response.json();
             pending.textContent = data.answer;
         } catch {
-            pending.textContent = "Не удалось связаться с помощником. Попробуйте ещё раз.";
+            pending.textContent = "Unable to connect to the helper.";
         } finally {
             pending.classList.remove("chat-pending");
             sendButton.disabled = false;

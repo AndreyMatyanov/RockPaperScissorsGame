@@ -9,16 +9,18 @@ namespace RockPaperScissorsGame.Pages
     {
         private readonly IGameService gameService;
         private readonly ISettingsService settingsService;
+        private readonly IHelpService helpService;
 
         public string? PlayerChoiceName { get; set; }
         public GameRound? GameRound { get; set; } = null;
         public string? Hmac { get; set; } = "";
         public Settings Settings { get; set; } = new();
 
-        public IndexModel(IGameService gameService, ISettingsService settingsService)
+        public IndexModel(IGameService gameService, ISettingsService settingsService, IHelpService heliService)
         {
             this.gameService = gameService;
             this.settingsService = settingsService;
+            this.helpService = heliService;
         }
 
         public void OnGet()
@@ -56,6 +58,12 @@ namespace RockPaperScissorsGame.Pages
         {
             var hex_hmac = gameService.StartPlay();
             Hmac = hex_hmac;
+        }
+
+        public async Task<IActionResult> OnPostAskAsync([FromBody] string request)
+        {
+            string answer = await helpService.AskAsync(request);
+            return new JsonResult(new { answer });
         }
     }
 }

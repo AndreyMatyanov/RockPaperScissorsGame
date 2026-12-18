@@ -36,7 +36,39 @@
             @RenderBody()
         </main>
     </div>
+    <button type="button"
+            class="btn btn-outline-dark rounded-circle shadow chat-toggle position-fixed bottom-0 end-0 m-4"
+            data-bs-toggle="modal" data-bs-target="#helpChat">
+        ?
+    </button>
 
+    <div class="modal fade" id="helpChat" tabindex="-1" aria-labelledby="helpChatTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="helpChatTitle">Helper</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body chat-messages" id="chat-messages">
+                    <div class="chat-message chat-bot">
+                        <div class="chat-author">Helper</div>
+                        <div class="chat-bubble">Ask me something about this game.»</div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <form id="chat-form" class="w-100" method="post" data-endpoint="/?handler=Ask">
+                        <div class="input-group">
+                            <input type="text" id="chat-input" class="form-control"
+                                   maxlength="200" placeholder="Your question..." autocomplete="off" required />
+                            <button type="submit" id="chat-send" class="btn btn-outline-dark">Send</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

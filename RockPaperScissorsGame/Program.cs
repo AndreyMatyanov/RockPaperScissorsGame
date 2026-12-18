@@ -1,7 +1,21 @@
+using Microsoft.Extensions.AI;
+using OpenAI;
 using RockPaperScissorsGame.Service;
 using RockPaperScissorsGame.Stores;
+using System.ClientModel;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var apiKey = builder.Configuration["Gemini:ApiKey"] ?? throw new InvalidOperationException("ApiKey not found");
+var model = builder.Configuration["Gemini:Model"] ?? throw new InvalidOperationException("Model not found");
+
+var openAiClient = new OpenAIClient(
+    new ApiKeyCredential(apiKey),
+    new OpenAIClientOptions
+    {
+        Endpoint = new Uri("https://generativelanguage.googleapis.com/v1beta/openai/")
+    });
+
 
 // Add services to the container.
 builder.Services.AddRazorPages();
@@ -15,10 +29,26 @@ builder.Services.AddSession(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<ISettingsService, SettingsService>();
+builder.Services.AddScoped<IHelpService, HelpService>();
 builder.Services.AddSingleton<IHmacService, HmacService>();
 builder.Services.AddSingleton<IGameRoundStore, GameRoundStore>();
 builder.Services.AddSingleton<ISettingsStore, SettingsStore>();
+builder.Services.AddSingleton<IChatClient>(
+    new ChatClientBuilder(openAiClient.GetChatClient(model).AsIChatClient())
+        .UseFunctionInvocation()
+        .Build());
 var app = builder.Build();
+
+var chat = app.Services.GetRequiredService<IChatClient>();
+try
+{
+    var reply = await chat.GetResponseAsync("Скажи привет");
+    Console.WriteLine("Ответ модели: " + reply.Text);
+}
+catch (System.ClientModel.ClientResultException ex)
+{
+    Console.WriteLine("Ex: " + ex.GetRawResponse()?.Content.ToString());
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

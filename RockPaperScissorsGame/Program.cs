@@ -39,17 +39,6 @@ builder.Services.AddSingleton<IChatClient>(
         .Build());
 var app = builder.Build();
 
-var chat = app.Services.GetRequiredService<IChatClient>();
-try
-{
-    var reply = await chat.GetResponseAsync("Скажи привет");
-    Console.WriteLine("Ответ модели: " + reply.Text);
-}
-catch (System.ClientModel.ClientResultException ex)
-{
-    Console.WriteLine("Ex: " + ex.GetRawResponse()?.Content.ToString());
-}
-
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
